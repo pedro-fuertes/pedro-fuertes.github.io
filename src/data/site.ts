@@ -4,7 +4,6 @@ export const profiles = {
 };
 export const contact = {
   email: 'pedrofuertescha475@gmail.com',
-  phone: '+34 601 405 793',
 };
 export type Language = 'en' | 'es';
 export const root = import.meta.env.BASE_URL;
@@ -38,7 +37,7 @@ export const copy = {
       ['Business & finance', 'Market research, business strategy, operational planning, cash flow forecasts, break-even and sensitivity analysis.'],
       ['Communication & collaboration', 'Teamwork, oral presentations, independent learning and adapting to an international academic environment.'],
     ],
-    contact: 'Get in touch',
+    contact: 'Get in touch', emailCta: 'Send me an email',
     invitation: 'Have a project in mind or a question about my work? I’d be happy to talk.',
     top: 'Back to top', next: 'Next project', back: 'All projects', cv: 'Download CV',
     skillsUsed: 'Skills applied', links: 'Project resources',
@@ -68,7 +67,7 @@ export const copy = {
       ['Empresa y finanzas', 'Estudio de mercado, estrategia empresarial, planificación operativa, previsiones de tesorería, punto muerto y análisis de sensibilidad.'],
       ['Comunicación y colaboración', 'Trabajo en equipo, defensa oral, aprendizaje autónomo y adaptación a un entorno académico internacional.'],
     ],
-    contact: 'Contacto',
+    contact: 'Contacto', emailCta: 'Enviar un email',
     invitation: 'Si tienes un proyecto en mente o quieres saber más sobre mi trabajo, me encantará hablar contigo.',
     top: 'Volver arriba', next: 'Siguiente proyecto', back: 'Todos los proyectos', cv: 'Descargar CV',
     skillsUsed: 'Competencias aplicadas', links: 'Recursos del proyecto',

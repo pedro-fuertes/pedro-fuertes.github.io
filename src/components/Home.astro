@@ -1,5 +1,5 @@
 ---
-import { ArrowDown, ArrowUpRight, GraduationCap, Earth, Languages, LayoutGrid, List, Mail, Phone } from '@lucide/astro';
+import { ArrowDown, ArrowUpRight, GraduationCap, Earth, Languages, LayoutGrid, List, Mail } from '@lucide/astro';
 import { existsSync } from 'node:fs';
 import { contact, copy, root, url, type Language } from '../data/site';
 import { projects } from '../data/projects';
@@ -88,8 +88,7 @@ const education = [
     <p>{t.invitation}</p>
   </div>
   <address>
-    <a class="direct" href={'mailto:' + contact.email}><Mail size={21}/>{contact.email}</a>
-    <a class="direct" href={'tel:' + contact.phone.replaceAll(' ', '')}><Phone size={20}/>{contact.phone}</a>
+    <a class="primary" href={'mailto:' + contact.email}><Mail size={21}/>{t.emailCta}</a>
     <div class="flex gap-7 items-center flex-wrap">
       <Social labels/>
       {existsSync('public/' + cv) && <a class="primary" href={root+cv} download>{t.cv} <ArrowDown size={18}/></a>}

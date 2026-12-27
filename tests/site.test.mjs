@@ -25,12 +25,10 @@ for (const [width, height, colorScheme] of [[1440, 900, 'light'], [360, 800, 'da
     for (const lang of ['en', 'es']) {
       const index = home + (lang === 'es' ? 'es/' : '');
       await page.goto(index);
-      for (const scheme of ['mailto', 'tel']) {
-        const link = page.locator('#contact a[href^="' + scheme + ':"]');
-        const text = (await link.innerText()).replaceAll(' ', '');
-        assert.ok(text);
-        assert.equal(await link.getAttribute('href'), scheme + ':' + text);
-      }
+      const email = page.locator('#contact a[href^="mailto:"]');
+      assert.equal((await email.innerText()).trim(), lang === 'es' ? 'Enviar un email' : 'Send me an email');
+      assert.match(await email.getAttribute('href'), /^mailto:[^@\s]+@[^@\s]+$/);
+      assert.equal(await page.locator('a[href^="tel:"]').count(), 0);
       assert.equal(await page.locator('.despensa24 img').getAttribute('src'), new URL('images/logo.png', home).pathname);
       const projects = await page.locator('.preview').evaluateAll(nodes => nodes.map(n => n.href));
       assert.ok(projects.length >= 3);
