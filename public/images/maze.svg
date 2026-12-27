@@ -1,0 +1,14 @@
+<svg viewBox="0 0 440 250" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <path id="walls" d="M-20 0H280V280H0V40H40V120H80V80H120V40H80 M160 0V80H200V40H240V120H160V160H200 M280 160H240V240H200V200H120V120H80 M160 280V240H80V200H40V240 M0 160H80 M40 0V-40H160 M-40 280V-40H-100 M320 -20V160H380 M320 200V320H120 M-100 320H80 M0 -80H340"/>
+  </defs>
+  <rect width="440" height="250" fill="#203929"/>
+  <g transform="matrix(.96 .51 -.96 .51 220 -6)" stroke-width="13" fill="none" stroke-linecap="square">
+    <use href="#walls" stroke="#496749"/>
+    <use href="#walls" stroke="#638362" y="-4" x="-4"/>
+    <use href="#walls" stroke="#84a37b" y="-8" x="-8"/>
+    <use href="#walls" stroke="#c9dbc1" y="-12" x="-12"/>
+    <path d="M-20 20H60V60H100M60 60V140H100V220H140" stroke="#ffca64" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <circle cx="143" cy="169" r="11" fill="#ffca64"/>
+</svg>

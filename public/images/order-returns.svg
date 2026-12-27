@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="500" viewBox="0 0 860 500">
+  <defs>
+    <g id="table">
+      <rect x="4" y="9" width="322" height="274" rx="18" fill="#799375" opacity=".2"/>
+      <rect width="322" height="274" rx="18" fill="#fff"/>
+      <path d="M0 72V18Q0 0 18 0H304Q322 0 322 18V72Z" fill="currentColor"/>
+      <path d="M0 139H322M0 206H322" stroke="#dce4da" stroke-width="2"/>
+      <g fill="#537653">
+        <circle cx="29" cy="105" r="7"/><circle cx="29" cy="172" r="7"/>
+      </g>
+    </g>
+  </defs>
+  <rect width="860" height="500" fill="#e1ebdd"/>
+  <g font-family="monospace" font-size="24" fill="#1d2b20">
+    <g transform="translate(48 72)">
+      <use href="#table" color="#34573d"/>
+      <text x="23" y="47" fill="white" font-size="30" font-weight="bold">lineitem</text>
+      <text x="51" y="113">l_orderkey</text>
+      <text x="51" y="180">l_linenumber</text>
+      <text x="51" y="247">l_quantity</text>
+    </g>
+    <g transform="translate(490 150)">
+      <use href="#table" color="#567551"/>
+      <text x="23" y="47" fill="white" font-size="30" font-weight="bold">returns</text>
+      <text x="51" y="113">r_orderkey</text>
+      <text x="51" y="180">r_linenumber</text>
+      <text x="24" y="247" font-size="22">r_quantityreturned</text>
+    </g>
+  </g>
+  <g fill="#406847" stroke="#406847" stroke-width="5">
+    <path d="M370 177C452 177 408 255 490 255M370 244C452 244 408 322 490 322" fill="none"/>
+    <circle cx="370" cy="177" r="5"/><circle cx="370" cy="244" r="5"/>
+    <circle cx="490" cy="255" r="5"/><circle cx="490" cy="322" r="5"/>
+  </g>
+</svg>

@@ -1,0 +1,113 @@
+---
+import { ArrowUp, Menu, Moon, Sun, X } from '@lucide/astro';
+import { copy, root, url, type Language } from '../data/site';
+import type { Project } from '../data/projects';
+import '../styles/global.css';
+
+interface Props { lang: Language; project?: Project }
+const { lang, project } = Astro.props;
+const t = copy[lang];
+const home = url(lang);
+const title = project ? project.name + ' — Pedro Fuertes Chacón' : 'Pedro Fuertes Chacón — ' + t.heading;
+const description = project?.[lang].summary ?? t.degree + ' · ' + t.university + '. ' + t.intro;
+const languages = ['en', 'es'] as const;
+---
+<!doctype html>
+<html lang={lang} id="home">
+  <head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>{title}</title>
+    <meta name="description" content={description}/>
+    <meta property="og:title" content={title}/>
+    <meta property="og:description" content={description}/>
+    <meta property="og:type" content="website"/>
+    <link rel="icon" href={root + 'favicon.svg'} type="image/svg+xml"/>
+    {Astro.site && <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)}/>}
+    {Astro.site && languages.map(l => <link rel="alternate" hreflang={l} href={new URL(url(l, project?.slug), Astro.site!)}/>)}
+    <script is:inline>
+      let dark = matchMedia('(prefers-color-scheme: dark)').matches;
+      try { dark = (localStorage.getItem('theme') || (dark ? 'dark' : 'light')) === 'dark' } catch {}
+      document.documentElement.classList.toggle('dark', dark);
+      document.documentElement.classList.add('js');
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#content">{t.skip}</a>
+    <header>
+      <div class="wrap topbar">
+        <a class="mark" href={home} aria-label={'PF. Pedro Fuertes Chacón · ' + t.nav.home}>PF<span>.</span></a>
+        <nav id="nav" aria-label={t.menu}>
+          {Object.entries(t.nav).map(([id, label]) => (
+            <a href={home + '#' + id} data-id={id} aria-current={(project ? id === 'projects' : id === 'home') ? 'location' : undefined}>{label}</a>
+          ))}
+        </nav>
+        <div class="tools flex items-center">
+          <div class="languages flex items-center" role="group" aria-label={t.language}>
+            {languages.map(l => (
+              <a href={url(l, project?.slug)} hreflang={l} lang={l} aria-label={l==='en'?'EN · English':'ES · Español'} aria-current={lang===l?'page':undefined}>{l.toUpperCase()}</a>
+            ))}
+          </div>
+          <button id="theme" class="with-js icon-btn" aria-label={t.dark} title={t.dark} aria-pressed="false">
+            <Moon class="moon" size={20}/><Sun class="sun" size={21}/>
+          </button>
+          <button id="menu" class="icon-btn" aria-label={t.menu} aria-expanded="false" aria-controls="nav">
+            <Menu class="open" size={24}/><X class="close" size={24}/>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main id="content"><slot/></main>
+    <footer class="wrap flex items-center justify-between gap-4">
+      <span>© Pedro Fuertes Chacón</span>
+      <a class="inline-flex items-center gap-2" href="#home">{t.top} <ArrowUp size={16}/></a>
+    </footer>
+    <script>
+      const html = document.documentElement;
+      const theme = document.querySelector<HTMLButtonElement>('#theme')!;
+      theme.ariaPressed = String(html.classList.contains('dark'));
+      theme.onclick = () => {
+        const dark = html.classList.toggle('dark');
+        theme.ariaPressed = String(dark);
+        try { localStorage.setItem('theme', dark ? 'dark' : 'light') } catch {}
+      };
+      const menu = document.querySelector<HTMLButtonElement>('#menu')!;
+      const nav = document.querySelector('nav')!;
+      function toggleMenu(open: boolean) {
+        menu.ariaExpanded = String(open);
+        nav.classList.toggle('visible', open);
+        if (open) nav.querySelector('a')?.focus();
+      }
+      menu.onclick = () => toggleMenu(menu.ariaExpanded !== 'true');
+      document.addEventListener('click', event => {
+        if (!menu.contains(event.target as Node)) toggleMenu(false);
+      });
+      document.addEventListener('focusin', event => {
+        if (!nav.contains(event.target as Node) && event.target !== menu) toggleMenu(false);
+      });
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && menu.ariaExpanded === 'true') {
+          toggleMenu(false);
+          menu.focus();
+        }
+      });
+      if (document.getElementById('projects')) {
+        const links = [...nav.querySelectorAll('a')];
+        function syncSection() {
+          const bottom = scrollY + innerHeight >= html.scrollHeight - 3;
+          let active = links[0];
+          for (const link of links) {
+            const section = document.getElementById(link.dataset.id!)!;
+            if (bottom || section.getBoundingClientRect().top <= innerHeight * 0.3) active = link;
+          }
+          for (const link of links) link.ariaCurrent = link === active ? 'location' : null;
+          document.querySelectorAll<HTMLAnchorElement>('.languages a').forEach(a => {
+            a.hash = active.hash;
+          });
+        }
+        syncSection();
+        addEventListener('scroll', syncSection, {passive: true});
+      }
+    </script>
+  </body>
+</html>

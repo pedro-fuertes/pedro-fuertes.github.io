@@ -1,0 +1,107 @@
+---
+import { ArrowDown, ArrowUpRight, GraduationCap, Earth, Languages, LayoutGrid, List, Mail, Phone } from '@lucide/astro';
+import { existsSync } from 'node:fs';
+import { contact, copy, root, url, type Language } from '../data/site';
+import { projects } from '../data/projects';
+import Social from './Social.astro';
+
+interface Props { lang: Language }
+const { lang } = Astro.props;
+const t = copy[lang];
+const cv = 'cv-' + lang + '.pdf';
+const education = [
+  {icon: GraduationCap, title: t.university, detail: t.degree},
+  {icon: Earth, title: 'University of Wrocław', detail: t.exchange + ' · 2025/26'},
+  {icon: GraduationCap, title: t.school, detail: t.schooling},
+  {icon: Languages, title: t.english, detail: 'Trinity ISE III'},
+];
+---
+<section class="hero wrap">
+  <h1>Pedro Fuertes <br/>Chacón<span>.</span></h1>
+  <div class="portrait">
+    <img src={root+'images/pedro.webp'} width="648" height="864" alt="Pedro Fuertes Chacón" fetchpriority="high"/>
+  </div>
+  <div class="hero-copy">
+    <p class="hero-tagline">{t.focus}</p>
+    <p>{lang === 'en'
+      ? <>Final-year <strong>Computer Science</strong> and <strong>Business Administration</strong> student at the University of Granada, interested in applying technology and analytical thinking to real-world business challenges.</>
+      : <>Estudiante de último curso del Doble Grado en <strong>Ingeniería Informática</strong> y <strong>Administración y Dirección de Empresas</strong> en la Universidad de Granada, con interés en aplicar la tecnología y el pensamiento analítico a los retos reales de las empresas.</>}</p>
+    <div class="actions flex items-center">
+      <a class="primary" href="#projects">{t.view}<ArrowDown size={18}/></a>
+      <Social/>
+    </div>
+  </div>
+</section>
+<section class="wrap block-section" id="projects">
+  <div class="section-title flex justify-between items-center gap-3">
+    <h2>{t.projects}</h2>
+    <div class="views with-js" role="group" aria-label={t.projects}>
+      <button aria-pressed="true" aria-label={t.grid} title={t.grid}><LayoutGrid size={18}/></button>
+      <button aria-pressed="false" aria-label={t.list} title={t.list}><List size={20}/></button>
+    </div>
+  </div>
+  <div class="projects grid">
+    {projects.map(p => (
+      <a class="preview" href={url(lang, p.slug)}>
+        <div class={'cover ' + p.slug}>
+          <img alt="" src={root+'images/'+p.cover}/>
+        </div>
+        <div class="project-info">
+          <div class="meta">{p[lang].category}</div>
+          <div class="flex items-center justify-between gap-4">
+            <h3>{p.name}</h3>
+            <ArrowUpRight size={22}/>
+          </div>
+          <p>{p[lang].summary}</p>
+        </div>
+      </a>
+    ))}
+  </div>
+</section>
+<section class="wrap block-section" id="about">
+  <div class="bio">
+    <div>
+      <h2>{t.about}</h2>
+      <p class="lead">{t.intro}</p>
+    </div>
+    <div>{t.bio.map(paragraph => <p>{paragraph}</p>)}</div>
+  </div>
+  <div class="background grid gap-10 md:grid-cols-2 md:gap-16">
+    <div>
+      <h3>{t.education}</h3>
+      {education.map(({icon: Icon, title, detail}) => (
+        <div class="qualification flex gap-4">
+          <Icon class="shrink-0" size={22}/>
+          <div><h4>{title}</h4><p>{detail}</p></div>
+        </div>
+      ))}
+    </div>
+    <div class="skills">
+      <h3>{t.skills}</h3>
+      {t.groups.map(([title, detail]) => <div><h4>{title}</h4><p>{detail}</p></div>)}
+    </div>
+  </div>
+</section>
+<section class="wrap block-section" id="contact">
+  <div>
+    <h2>{t.contact}<span>.</span></h2>
+    <p>{t.invitation}</p>
+  </div>
+  <address>
+    <a class="direct" href={'mailto:' + contact.email}><Mail size={21}/>{contact.email}</a>
+    <a class="direct" href={'tel:' + contact.phone.replaceAll(' ', '')}><Phone size={20}/>{contact.phone}</a>
+    <div class="flex gap-7 items-center flex-wrap">
+      <Social labels/>
+      {existsSync('public/' + cv) && <a class="primary" href={root+cv} download>{t.cv} <ArrowDown size={18}/></a>}
+    </div>
+  </address>
+</section>
+<script>
+  const views = document.querySelectorAll<HTMLButtonElement>('.views button');
+  views.forEach((button, index) => {
+    button.onclick = () => {
+      document.querySelector('.projects')?.classList.toggle('rows', index === 1);
+      views.forEach(b => b.ariaPressed = String(b === button));
+    };
+  });
+</script>

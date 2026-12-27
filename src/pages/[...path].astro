@@ -1,0 +1,22 @@
+---
+import Layout from '../components/Layout.astro';
+import Home from '../components/Home.astro';
+import CaseStudy from '../components/CaseStudy.astro';
+import { projects, type Project } from '../data/projects';
+import type { Language } from '../data/site';
+
+export function getStaticPaths() {
+  return (['en', 'es'] as const).flatMap(lang => {
+    const prefix = lang === 'es' ? 'es/' : '';
+    return [undefined, ...projects].map(project => ({
+      params: { path: project ? prefix + 'projects/' + project.slug : prefix.slice(0, -1) || undefined },
+      props: { lang, project },
+    }));
+  });
+}
+interface Props { lang: Language; project?: Project }
+const { lang, project } = Astro.props;
+---
+<Layout lang={lang} project={project}>
+  {project ? <CaseStudy lang={lang} project={project}/> : <Home lang={lang}/>}
+</Layout>

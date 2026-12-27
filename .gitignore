@@ -1,0 +1,12 @@
+node_modules/
+.runtime/
+dist/
+.astro/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+test-results/
+/Foto_curriculum.PNG
+/public/images/livensa-cartuja.jpg

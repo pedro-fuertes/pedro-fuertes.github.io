@@ -1,0 +1,69 @@
+---
+// An illustrative chart, independent of the financial projections in the case study.
+const columns = [
+  { x: 235, y: 311, h: 55 },
+  { x: 292, y: 283, h: 108 },
+  { x: 349, y: 254, h: 93 },
+  { x: 406, y: 226, h: 150 },
+];
+const traces = [
+  [15, 65, 34], [36, 98, 25], [57, 72, 0], [78, 92, 0],
+  [99, 138, 0], [120, 71, -26], [141, 96, 0], [162, 46, -19],
+];
+---
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" fill="none" stroke-linejoin="round" stroke-linecap="round">
+  <defs>
+    <path id="chip" d="M310 168Q320 163 330 168L516 261Q530 268 516 275L330 368Q320 373 310 368L124 275Q110 268 124 261Z"/>
+    <g id="traces" stroke="currentColor">
+      {traces.map(([i, length, turn], index) => {
+        const x = 119 + i, y = 282 + i / 2;
+        const endX = x - length - turn, endY = y + length / 2 - turn / 2;
+        return (
+          <g>
+            <path d={`M${x} ${y}l${-length} ${length / 2}l${-turn} ${-turn / 2}`}/>
+            <circle cx={endX} cy={endY} r={index%3 === 0 ? 4 : 3} fill={index%3 === 0 ? 'currentColor' : 'var(--bg)'}/>
+          </g>
+        );
+      })}
+    </g>
+    <g id="contacts">
+      {Array.from({ length: 14 }, (_, i) => <path d="M0 0v9l-7 3.5" transform={`translate(${135 + i * 13},${272 + i * 6.5})`}/>)}
+    </g>
+    <pattern id="grid" width="32" height="16" patternUnits="userSpaceOnUse">
+      <path d="M0 0L32 16M32 0L0 16" stroke="currentColor" stroke-width=".65"/>
+    </pattern>
+  </defs>
+  <g stroke-width="1.4">
+    <g opacity=".55">
+      <use href="#traces"/>
+      <use href="#traces" transform="translate(640 0) scale(-1 1)"/>
+      <use href="#traces" transform="translate(0 550) scale(1 -1)"/>
+      <use href="#traces" transform="translate(640 550) scale(-1 -1)"/>
+    </g>
+    <use href="#chip" fill="var(--soft)" stroke="currentColor" y="24"/>
+    <use href="#chip" fill="currentColor" y="17"/>
+    <path d="M119 268v14L320 384L521 282V268" fill="currentColor" stroke="currentColor"/>
+    <g stroke="var(--bg)" stroke-width="4">
+      <use href="#contacts"/>
+      <use href="#contacts" transform="translate(640 0) scale(-1 1)"/>
+    </g>
+    <use href="#chip" fill="var(--bg)" stroke="currentColor" stroke-width="2"/>
+    <use href="#chip" fill="url(#grid)" opacity=".32"/>
+    <path d="M145 268L320 180L495 268L320 356Z" stroke="currentColor" opacity=".6"/>
+  </g>
+  <g stroke="currentColor" stroke-width="1.6">
+    {columns.map(({x, y, h}) => (
+      <g transform={`translate(${x} ${y - h})`}>
+        <path d={`M-26 0L0 13V${h + 13}L-26 ${h}Z`} fill="var(--bar)"/>
+        <path d={`M26 0L0 13V${h + 13}L26 ${h}Z`} fill="var(--shade)"/>
+        <path d="M-26 0L0 -13L26 0L0 13Z" fill="var(--soft)"/>
+      </g>
+    ))}
+  </g>
+  <g stroke="currentColor" stroke-width="4">
+    <path d="M156 195L213 161L277 98L342 111L426 29M402 30L426 29L425 53"/>
+    <circle cx="213" cy="161" r="6" fill="var(--bg)"/>
+    <circle cx="277" cy="98" r="6" fill="var(--bg)"/>
+    <circle cx="342" cy="111" r="6" fill="var(--bg)"/>
+  </g>
+</svg>
