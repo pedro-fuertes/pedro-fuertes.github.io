@@ -25,6 +25,11 @@ for (const [width, height, colorScheme] of [[1440, 900, 'light'], [360, 800, 'da
     for (const lang of ['en', 'es']) {
       const index = home + (lang === 'es' ? 'es/' : '');
       await page.goto(index);
+      if (lang === 'en') {
+        await page.waitForSelector('html.dark');
+        if (colorScheme === 'light') await page.click('#theme');
+      }
+      assert.equal(await page.locator('html').evaluate(el => el.classList.contains('dark')), colorScheme === 'dark');
       const email = page.locator('#contact a[href^="mailto:"]');
       assert.equal((await email.innerText()).trim(), lang === 'es' ? 'Enviar un email' : 'Send me an email');
       assert.match(await email.getAttribute('href'), /^mailto:[^@\s]+@[^@\s]+$/);
@@ -75,6 +80,11 @@ test('Menu, language, layout, theme and project navigation', async () => {
   const page = await browser.newPage({ viewport: {width: 390, height: 844}, colorScheme: 'light' });
   page.setDefaultTimeout(4000);
   await page.goto(home);
+  await page.waitForSelector('html.dark');
+  await page.click('#theme');
+  await page.waitForSelector('html:not(.dark)');
+  await page.reload();
+  await page.waitForSelector('html:not(.dark)');
   await page.click('#menu');
   await page.keyboard.press('Escape');
   assert.equal(await page.locator('nav').isVisible(), false);

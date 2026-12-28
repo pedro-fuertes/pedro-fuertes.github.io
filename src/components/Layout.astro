@@ -13,7 +13,7 @@ const description = project?.[lang].summary ?? t.degree + ' · ' + t.university 
 const languages = ['en', 'es'] as const;
 ---
 <!doctype html>
-<html lang={lang} id="home">
+<html lang={lang} id="home" class="dark">
   <head>
     <meta charset="UTF-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1"/>
@@ -26,8 +26,8 @@ const languages = ['en', 'es'] as const;
     {Astro.site && <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)}/>}
     {Astro.site && languages.map(l => <link rel="alternate" hreflang={l} href={new URL(url(l, project?.slug), Astro.site!)}/>)}
     <script is:inline>
-      let dark = matchMedia('(prefers-color-scheme: dark)').matches;
-      try { dark = (localStorage.getItem('theme') || (dark ? 'dark' : 'light')) === 'dark' } catch {}
+      let dark = true;
+      try { dark = localStorage.getItem('theme') !== 'light' } catch {}
       document.documentElement.classList.toggle('dark', dark);
       document.documentElement.classList.add('js');
     </script>
