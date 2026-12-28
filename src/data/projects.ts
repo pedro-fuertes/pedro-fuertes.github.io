@@ -8,6 +8,7 @@ type Section = {
   caption?: string;
 };
 type Description = {
+  name?: string;
   category: string;
   summary: string;
   context: string;
@@ -146,6 +147,7 @@ export const projects: Project[] = [
       credit: 'My solutions to four exams and practice papers from 2022–2025. The collection includes my corrections and marks unfinished attempts. The original course datasets are excluded.',
     },
     es: {
+      name: 'PostgreSQL en la práctica',
       category: 'Bases de datos',
       summary: 'Práctica continuada de SQL y PL/pgSQL con PostgreSQL, desde el diseño relacional hasta las consultas analíticas y la programación de bases de datos.',
       context: 'Bazy Danych · Universidad de Wrocław (UWr), Polonia',

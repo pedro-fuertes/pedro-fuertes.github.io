@@ -21,7 +21,7 @@ const next = projects[(projects.findIndex(p => p.slug === project.slug) + 1) % p
 <article class="wrap study">
   <a class="back inline-flex items-center gap-2" href={url(lang)+'#projects'}><ArrowLeft size={17}/>{t.back}</a>
   <div class="meta">{data.category} · {project.year}</div>
-  <h1>{project.name}<span>.</span></h1>
+  <h1>{data.name ?? project.name}<span>.</span></h1>
   <p class="lead">{data.summary}</p>
   <p>{data.context}</p>
   <div class="study-body grid">
@@ -63,7 +63,7 @@ const next = projects[(projects.findIndex(p => p.slug === project.slug) + 1) % p
     </div>
   </div>
   <a class="next flex items-center justify-between" href={url(lang, next.slug)}>
-    <div><div class="meta">{t.next}</div><h2>{next.name}</h2></div>
+    <div><div class="meta">{t.next}</div><h2>{next[lang].name ?? next.name}</h2></div>
     <ArrowRight size={30}/>
   </a>
 </article>

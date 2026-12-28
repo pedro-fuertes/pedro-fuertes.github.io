@@ -49,7 +49,7 @@ const education = [
         <div class="project-info">
           <div class="meta">{p[lang].category}</div>
           <div class="flex items-center justify-between gap-4">
-            <h3>{p.name}</h3>
+            <h3>{p[lang].name ?? p.name}</h3>
             <ArrowUpRight size={22}/>
           </div>
           <p>{p[lang].summary}</p>

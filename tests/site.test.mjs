@@ -39,6 +39,8 @@ for (const [width, height, colorScheme] of [[1440, 900, 'light'], [360, 800, 'da
       assert.ok(projects.length >= 3);
       const sql = index + 'projects/postgresql-in-practice/';
       assert.ok(projects.includes(sql));
+      assert.equal((await page.locator('.preview[href="' + new URL(sql).pathname + '"] h3').innerText()).trim(),
+        lang === 'es' ? 'PostgreSQL en la práctica' : 'PostgreSQL in Practice');
       assert.equal(projects[projects.indexOf(sql) + 1], index + 'projects/adventurers/');
       for (const url of [index, ...projects]) {
         assert.ok(url.startsWith(index), url);
@@ -107,5 +109,13 @@ test('Menu, language, layout, theme and project navigation', async () => {
   assert.notEqual(page.url(), home + project);
   await page.click('.back');
   await page.waitForURL(home + '#projects');
+  await page.goto(home + 'projects/postgresql-in-practice/');
+  await page.click('[hreflang="es"]:visible');
+  await page.waitForURL(home + 'es/projects/postgresql-in-practice/');
+  assert.equal((await page.locator('h1').innerText()).trim(), 'PostgreSQL en la práctica.');
+  assert.match(await page.title(), /^PostgreSQL en la práctica/);
+  await page.click('[hreflang="en"]:visible');
+  await page.waitForURL(home + 'projects/postgresql-in-practice/');
+  assert.equal((await page.locator('h1').innerText()).trim(), 'PostgreSQL in Practice.');
   await page.close();
 });

@@ -8,7 +8,7 @@ interface Props { lang: Language; project?: Project }
 const { lang, project } = Astro.props;
 const t = copy[lang];
 const home = url(lang);
-const title = project ? project.name + ' — Pedro Fuertes Chacón' : 'Pedro Fuertes Chacón — ' + t.heading;
+const title = project ? (project[lang].name ?? project.name) + ' — Pedro Fuertes Chacón' : 'Pedro Fuertes Chacón — ' + t.heading;
 const description = project?.[lang].summary ?? t.degree + ' · ' + t.university + '. ' + t.intro;
 const languages = ['en', 'es'] as const;
 ---
